@@ -63,6 +63,7 @@ function render(){
  const key=location.hash.slice(1)||'home'
  const id=ops.findIndex(o=>o[0]===key)
  if(window.endMark){window.endMark.destroy();window.endMark=null}
+ disposeGallery()
  clearInterval(tacticalTimer)
  const cc=key==='cc'||key==='stats'||/^cc-([0-9]|1[0-3])$/.test(key)
  closeViewer()
@@ -81,8 +82,7 @@ function render(){
  main.className='dossier'
  dossier(key==='operators'?ops[chosen][0]:key,id>=0||key==='operators')
  }else if(key==='gallery'){
- main.innerHTML='<h1>影像回廊</h1><p class="guide">点开插画欣赏粒子转场　·　方向键或滑动切图　·　按 H 或轻点画面隐藏、恢复界面</p><div class="gallery">'+gallery.map((p,i)=>`<button><img src="${url(p)}" loading="lazy" alt="插画 ${i+1}"><small>${num(i+1)}</small></button>`).join('')+'</div>'
- document.querySelectorAll('.gallery button').forEach((b,i)=>b.onclick=()=>view(gallery,i))
+ mountGallery()
  }else if(key==='about'){
  main.innerHTML=`<article class="about"><small>WEB DESIGN　/　2026</small><h1>关于本站</h1><p>我选了能天使、陈、莫斯提马和深靛作为首页助理。点一下人物就能听到她的语音，也可以在干员档案里逐条试听。</p><p>危机合约从初代收录到起源行动。选一枚徽章，就能对照地图查看当时的通关纪录。</p><p>非商业网页设计课程作品。游戏、美术与语音版权归原权利人所有，同人插画归各自画师所有。</p><a href="https://prts.wiki/">PRTS ↗</a>　<a href="https://ak.hypergryph.com/">明日方舟官网 ↗</a></article>`
  terminal()
@@ -93,7 +93,7 @@ function render(){
  }
  }else{chosen=readLocal('assistant',chosen);main.className='lobby';$('#back').hidden=true;lobby()}
  document.title=($('main h1')?.textContent||'明日方舟')+' · 泰拉档案'
- if(window.GlowCursorSettings)GlowCursorSettings.enabled=!!document.querySelector('.lobby,.gallery,.atlas')
+ if(window.GlowCursorSettings)GlowCursorSettings.enabled=!!document.querySelector('.lobby,.gallery,.collection,.atlas')
  resetIdle()
  scrollTo(0,0)
 }

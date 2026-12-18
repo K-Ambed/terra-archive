@@ -1,7 +1,7 @@
 .gc-layer{display:none}
 .gc-fluid{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.33;mix-blend-mode:screen}
 .gc-fluid canvas{width:100%;height:100%}
-body:not(:has(.lobby,.gallery,.atlas)) .gc-fluid{visibility:hidden}
+body:not(:has(.lobby,.gallery,.collection,.atlas)) .gc-fluid{visibility:hidden}
 footer a:first-of-type{color:var(--ink);margin-left:auto}
 footer{gap:3vw}
 footer a:hover{text-decoration:underline}

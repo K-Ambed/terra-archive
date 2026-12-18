@@ -1,0 +1,61 @@
+.collection{position:relative;isolation:isolate;overflow:hidden;background:#0b0c10;min-height:calc(100dvh - 72px)}
+.collection [hidden]{display:none!important}
+.shelfHead,.reelFoot,.mode,.reelControl,.ticks{display:flex;align-items:center}
+.shelfHead,.reelFoot{justify-content:space-between;margin:0 5vw}
+.shelfHead{height:clamp(98px,15vh,180px)}
+.shelfHead h1{font-size:clamp(30px,3.3vw,66px);line-height:1.25}
+.shelfHead small,.reelControl small,.unlock small{color:var(--ink);letter-spacing:2px}
+.mode{border:1px solid #ffffff4a}
+.mode button{padding:9px 20px;font-size:14px}
+.mode [aria-pressed=true]{background:var(--ink);color:#161616;font-weight:bold}
+.collection .gallery{margin:0 5vw 50px}
+#ambient{position:absolute;inset:-10%;z-index:-1;filter:blur(62px) saturate(1.3);background-size:cover;background-position:center;opacity:.26;transition:background-image .55s}
+#stage{height:clamp(265px,calc(85dvh - 265px),920px);position:relative;perspective:110vw;touch-action:pan-y;user-select:none;overflow:hidden;cursor:grab}
+.panel{position:absolute;left:50%;top:50%;width:min(47vw,90vh);height:92%;overflow:hidden;background:#090a0dc9;will-change:transform;cursor:pointer}
+.panel:before{content:"";position:absolute;inset:-15%;background:var(--art) center/cover;filter:blur(24px) brightness(.36);opacity:0}
+.panel.front:before{opacity:1}
+.panel img{position:relative;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.panel:not(.front) img{object-fit:cover}
+.panel canvas{position:absolute;pointer-events:none}
+.panel i,.panel i:before,.panel i:after{position:absolute;pointer-events:none}
+.panel i{inset:0;z-index:2;border:1px solid #fff3}
+.front i:before,.front i:after{content:"";width:24px;height:24px;border:solid var(--ink);transition:transform .28s}
+.front i:before{top:0;left:0;border-width:3px 0 0 3px}
+.front i:after{right:0;bottom:0;border-width:0 3px 3px 0}
+.front:hover i:before{transform:translate(8px,8px)}
+.front:hover i:after{transform:translate(-8px,-8px)}
+.reelControl{justify-content:center;gap:20px;height:86px;text-align:center}
+.reelControl div{width:clamp(128px,16vw,240px)}
+.reelControl strong{display:block;font-size:20px}
+.reelControl button{border:1px solid #ffffff57;width:46px;height:42px;font-size:22px}
+.reelControl button:hover{border-color:currentColor}
+.ticks{justify-content:center;height:36px}
+.ticks button{width:min(3.8vw,34px);height:34px;display:grid;place-items:center}
+.ticks button:before{content:"";width:2px;height:9px;background:#ffffff5c;transition:height .2s}
+.ticks .here:before,.ticks button:hover:before{background:var(--ink);height:24px}
+.reelFoot{border-top:1px solid #ffffff2b;height:70px;font-size:13px;letter-spacing:1px;color:#d6d8dc}
+#auto{white-space:nowrap;color:var(--ink);padding:10px 0}
+.unlock{position:absolute;inset:0;background:#0b0d10;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:6;pointer-events:none;animation:unseal .45s .68s both}
+.unlock strong{font-size:36px;letter-spacing:.18em}
+.unlock i{height:2px;width:min(340px,70vw);background:var(--ink);transform-origin:left;animation:readFile .68s ease-out both}
+.unlock:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#ffce4412 49.8%,#fbd15777 50%,transparent 50.2%);animation:scanArchive .95s both}
+@keyframes readFile{from{transform:scaleX(0)}}
+@keyframes unseal{to{clip-path:inset(50% 0)}from{clip-path:inset(0)}}
+@keyframes scanArchive{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
+@media(max-width:850px){
+.collection{min-height:calc(100dvh - 56px)}
+.panel{width:72vw}
+#stage{perspective:145vw;height:clamp(248px,calc(85dvh - 242px),760px)}
+.mode button{padding:9px 12px}
+.shelfHead small{font-size:10px;letter-spacing:0}
+.reelFoot{font-size:12px;gap:25px;letter-spacing:0}
+.reelControl{height:76px}
+}
+@media(max-width:520px){
+.panel{width:76vw;height:82%}
+.shelfHead h1{font-size:26px}
+.mode button{padding:9px}
+.reelControl strong{font-size:17px}
+.reelFoot span{max-width:56%}
+}
+@media(prefers-reduced-motion:reduce){.unlock{display:none}}
