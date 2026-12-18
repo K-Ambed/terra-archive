@@ -16,20 +16,7 @@ const paths=[
 const icon=n=>`<svg aria-hidden="true" viewBox="0 0 48 48"><path d="${paths[n]}" stroke="currentColor" fill="none" stroke-width="2.5"/></svg>`
 const num=n=>String(n).padStart(2,'0')
 const url=k=>'assets/'+k+'.jpg'
-let chosen=readLocal('assistant',0),art=0,light=[],slide=0
-const dialog=$('dialog')
-function view(list,i){
- light=list;slide=(i+list.length)%list.length
- $('dialog img').src=url(list[slide])
- $('dialog span').textContent=num(slide+1)+' / '+num(list.length)
- if(!dialog.open)dialog.showModal()
-}
-$('.close').onclick=()=>dialog.close()
-$('dialog div button').onclick=()=>view(light,slide-1)
-$('dialog div button:last-child').onclick=()=>view(light,slide+1)
-document.addEventListener('keydown',e=>{
- if(dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))view(light,slide+(e.key==='ArrowLeft'?-1:1))
-})
+let chosen=readLocal('assistant',0),art=0
 function clock(){
  const d=new Date()
  $('time').textContent=[d.getFullYear(),num(d.getMonth()+1),num(d.getDate())].join('.')+'　'+num(d.getHours())+':'+num(d.getMinutes())
@@ -78,8 +65,8 @@ function render(){
  if(window.endMark){window.endMark.destroy();window.endMark=null}
  clearInterval(tacticalTimer)
  const cc=key==='cc'||key==='stats'||/^cc-([0-9]|1[0-3])$/.test(key)
- dialog.close()
- stopVoice();if(key!=='radio')selectMusic(cc)
+ closeViewer()
+ stopVoice();if(key!=='radio'&&key!=='gallery')selectMusic(cc)
  main.onpointermove=null
  main.className='inside'
  main.style.removeProperty('--ink')
@@ -94,7 +81,7 @@ function render(){
  main.className='dossier'
  dossier(key==='operators'?ops[chosen][0]:key,id>=0||key==='operators')
  }else if(key==='gallery'){
- main.innerHTML='<h1>影像回廊</h1><div class="gallery">'+gallery.map((p,i)=>`<button><img src="${url(p)}" loading="lazy" alt="插画 ${i+1}"><small>${num(i+1)}</small></button>`).join('')+'</div>'
+ main.innerHTML='<h1>影像回廊</h1><p class="guide">点开插画欣赏粒子转场　·　方向键或滑动切图　·　按 H 或轻点画面隐藏、恢复界面</p><div class="gallery">'+gallery.map((p,i)=>`<button><img src="${url(p)}" loading="lazy" alt="插画 ${i+1}"><small>${num(i+1)}</small></button>`).join('')+'</div>'
  document.querySelectorAll('.gallery button').forEach((b,i)=>b.onclick=()=>view(gallery,i))
  }else if(key==='about'){
  main.innerHTML=`<article class="about"><small>WEB DESIGN　/　2026</small><h1>关于本站</h1><p>我选了能天使、陈、莫斯提马和深靛作为首页助理。点一下人物就能听到她的语音，也可以在干员档案里逐条试听。</p><p>危机合约从初代收录到起源行动。选一枚徽章，就能对照地图查看当时的通关纪录。</p><p>非商业网页设计课程作品。游戏、美术与语音版权归原权利人所有，同人插画归各自画师所有。</p><a href="https://prts.wiki/">PRTS ↗</a>　<a href="https://ak.hypergryph.com/">明日方舟官网 ↗</a></article>`

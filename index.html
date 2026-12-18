@@ -5,11 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>泰拉档案 · 明日方舟</title>
 <link rel="stylesheet" href="css/terra.css">
-<link rel="stylesheet" href="css/field.css"></head>
+<link rel="stylesheet" href="css/field.css">
+<link rel="stylesheet" href="css/viewer.css"></head>
 <body>
 <header><a href="#home" class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 0 48 42H0ZM24 8 6 39H42ZM16 36l4-13h-2v-4h3v2h2v-2h2v2h2v-2h3v4h-2l4 13Z"/></svg>泰拉档案</a><a id="back" href="#home">← 主界面</a><time></time><button id="sound"></button></header>
 <main></main>
-<dialog><button class="close" aria-label="关闭">×</button><img alt="插画大图"><div><button aria-label="上一张">←</button><span></span><button aria-label="下一张">→</button></div></dialog>
+<dialog aria-label="影像欣赏" class="viewer">
+ <img alt="插画大图" draggable="false"><canvas aria-hidden="true" hidden></canvas>
+ <div class="viewerTop">
+  <button id="hideUI" aria-keyshortcuts="H">隐藏界面　H</button>
+  <button class="close" aria-label="关闭">×</button>
+ </div>
+ <div class="viewerBar">
+  <button id="prevArt" aria-label="上一张">←</button>
+  <span aria-live="polite"></span>
+  <button id="nextArt" aria-label="下一张">→</button>
+ </div>
+</dialog>
 <script src="js/field.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/particle-text.js"></script>
@@ -18,6 +30,7 @@
 <script src="js/facts.js"></script>
 <script src="js/tactics.js"></script>
 <script src="js/radio.js"></script>
+<script src="js/viewer.js"></script>
 <script src="js/terra.js"></script>
 <script src="js/glow-cursor.js"></script>
 </body></html>
