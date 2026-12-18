@@ -1,0 +1,226 @@
+/* ============================================================
+   泰拉万象 · 详情页样式  |  WORLD DETAIL PAGES
+   复用 style.css 的设计变量，补充详情页专属版式
+   ============================================================ */
+
+/* ---------- 顶部详情导航 ---------- */
+.detail-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:66px;
+  display:flex;align-items:center;
+  background:rgba(11,12,15,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.dn-inner{
+  width:100%;max-width:var(--max);margin:0 auto;padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.dn-back{
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  font-size:13px;letter-spacing:.08em;color:var(--ink-dim);
+  transition:color .3s;
+}
+.dn-back:hover{color:var(--brand)}
+.dn-back .arrow{
+  width:26px;height:26px;border:1px solid var(--line-strong);
+  display:grid;place-items:center;font-size:15px;transition:border-color .3s,transform .3s;
+}
+.dn-back:hover .arrow{border-color:var(--brand);transform:translateX(-3px)}
+.dn-back b{font-weight:600;color:var(--ink)}
+
+.dn-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dn-chip{
+  font-size:11px;letter-spacing:.05em;color:var(--ink-faint);
+  padding:6px 10px;border:1px solid transparent;transition:all .3s;white-space:nowrap;
+}
+.dn-chip:hover{color:var(--ink);border-color:var(--line)}
+.dn-chip.active{color:var(--brand);border-color:var(--brand)}
+
+/* ---------- 详情页 HERO ---------- */
+.d-hero{
+  position:relative;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  padding:120px 24px 80px;
+}
+.d-hero-bg{
+  position:absolute;inset:0;background-position:center;background-size:cover;
+  transform:scale(1.06);will-change:transform;
+}
+.d-hero-shade{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(11,12,15,.34) 0%,rgba(11,12,15,.7) 55%,rgba(11,12,15,.97) 100%),
+    linear-gradient(180deg,rgba(11,12,15,.55),transparent 32%,rgba(11,12,15,.9));
+}
+.d-hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.6;
+}
+.d-hero-inner{position:relative;z-index:2;width:100%;max-width:1100px}
+
+.d-hero-symbol{width:96px;height:96px;margin:0 auto 22px;position:relative}
+.d-hero-symbol canvas{width:100%;height:100%}
+
+.d-hero-index{
+  font:12px/1 var(--en);letter-spacing:.4em;color:var(--brand);margin-bottom:20px;
+}
+.d-hero-index em{font-style:normal;color:var(--ink-faint)}
+
+.d-hero-title-wrap{position:relative;height:170px;width:100%;margin:0 auto}
+.d-hero-title-fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:96px;font-weight:900;letter-spacing:.12em;color:var(--ink);
+}
+.d-hero-title-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.d-hero-en{
+  font:600 clamp(20px,4vw,44px)/1.1 var(--en);letter-spacing:.42em;
+  color:var(--ink-dim);margin:4px 0 26px;text-indent:.42em;
+}
+.d-hero-rule{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 26px;width:min(520px,80%)}
+.d-hero-rule i{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line-strong))}
+.d-hero-rule i:last-child{background:linear-gradient(90deg,var(--line-strong),transparent)}
+.d-hero-rule span{width:7px;height:7px;background:var(--brand);transform:rotate(45deg);flex-shrink:0}
+.d-hero-lead{
+  max-width:720px;margin:0 auto;font-size:clamp(15px,1.6vw,18px);line-height:2;
+  color:var(--ink-dim);letter-spacing:.03em;
+}
+.d-hero-lead strong{color:var(--ink);font-weight:600}
+
+.d-hero-scroll{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font:10px/1 var(--en);letter-spacing:.28em;color:var(--ink-faint);
+}
+.d-hero-scroll i{width:1px;height:46px;background:linear-gradient(180deg,var(--brand),transparent);position:relative;overflow:hidden}
+.d-hero-scroll i::after{content:"";position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--ink);animation:scrollDrop 2.2s ease-in-out infinite}
+@keyframes scrollDrop{0%{top:-50%}60%,100%{top:110%}}
+
+/* ---------- 通用内容区 ---------- */
+.d-content{max-width:var(--max);margin:0 auto;padding:0 40px}
+.d-section{padding:110px 0;border-bottom:1px solid var(--line)}
+.d-section:last-child{border-bottom:0}
+.d-sec-head{margin-bottom:48px;max-width:760px}
+.d-sec-num{font:12px/1 var(--en);letter-spacing:.3em;color:var(--brand);display:block;margin-bottom:16px}
+.d-sec-title{
+  font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:.04em;
+  line-height:1.3;margin-bottom:10px;
+}
+.d-sec-en{font:500 13px/1 var(--en);letter-spacing:.32em;color:var(--ink-faint)}
+.d-sec-body{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.d-sec-body.single{grid-template-columns:1fr;max-width:860px}
+.d-prose p{
+  font-size:15.5px;line-height:2.15;color:var(--ink-dim);margin-bottom:22px;letter-spacing:.02em;
+}
+.d-prose p strong{color:var(--ink);font-weight:600}
+.d-prose p .hl{color:var(--brand)}
+
+/* 要点列表 */
+.d-points{list-style:none;display:flex;flex-direction:column;gap:0}
+.d-points li{
+  display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line);
+}
+.d-points li:last-child{border-bottom:1px solid var(--line)}
+.d-points .pt-num{
+  font:600 12px/1.6 var(--en);color:var(--brand);letter-spacing:.1em;flex-shrink:0;width:34px;
+}
+.d-points .pt-tx h4{font-size:16px;font-weight:600;letter-spacing:.05em;margin-bottom:8px}
+.d-points .pt-tx p{font-size:14px;line-height:1.9;color:var(--ink-faint)}
+
+/* 数据卡 */
+.d-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.d-fact{background:var(--bg-soft);padding:34px 24px;text-align:center;transition:background .3s}
+.d-fact:hover{background:var(--bg-card)}
+.d-fact .fv{
+  font:700 clamp(26px,3vw,40px)/1 var(--en);color:var(--ink);margin-bottom:14px;
+  letter-spacing:-.02em;
+}
+.d-fact .fv small{font-size:.5em;color:var(--brand);margin-left:3px}
+.d-fact .fl{font-size:12px;letter-spacing:.14em;color:var(--ink-faint);line-height:1.6}
+
+/* 引言带 */
+.d-quote{
+  position:relative;padding:120px 40px;text-align:center;overflow:hidden;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg-soft);
+}
+.d-quote::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(232,97,60,.07),transparent 65%);
+}
+.d-quote .qmark{font:700 90px/1 Georgia,serif;color:var(--brand);opacity:.35;position:relative}
+.d-quote blockquote{
+  position:relative;max-width:820px;margin:10px auto 22px;
+  font-size:clamp(20px,2.6vw,32px);font-weight:500;line-height:1.85;letter-spacing:.04em;
+}
+.d-quote cite{position:relative;font-style:normal;font-size:12px;letter-spacing:.24em;color:var(--ink-faint)}
+
+/* 图文分栏 */
+.d-split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.d-split .d-split-img{min-height:380px;position:relative;overflow:hidden}
+.d-split .d-split-img img{position:absolute;inset:0;filter:grayscale(.35) contrast(1.05);transition:filter .5s,transform .7s}
+.d-split:hover .d-split-img img{filter:grayscale(0);transform:scale(1.04)}
+.d-split .d-split-tx{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;background:var(--bg-card)}
+.d-split .d-split-tx h3{font-size:24px;letter-spacing:.05em;margin-bottom:22px}
+.d-split .d-split-tx h3 span{display:block;font:500 11px/1 var(--en);letter-spacing:.3em;color:var(--brand);margin-top:10px}
+
+/* 相关词条导航 */
+.d-related{padding:90px 40px;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.d-rel-card{
+  border:1px solid var(--line);padding:36px 40px;position:relative;overflow:hidden;
+  transition:border-color .35s,background .35s;background:var(--bg-soft);
+}
+.d-rel-card:hover{border-color:var(--brand);background:var(--bg-card)}
+.d-rel-card .rr{font:11px/1 var(--en);letter-spacing:.26em;color:var(--ink-faint);margin-bottom:16px}
+.d-rel-card .rt{font-size:24px;font-weight:600;letter-spacing:.06em}
+.d-rel-card .re{font:12px/1 var(--en);letter-spacing:.24em;color:var(--brand);margin-top:12px}
+.d-rel-card.next{text-align:right}
+.d-rel-card .corner{position:absolute;font-size:40px;color:var(--line-strong);top:30px;transition:color .3s}
+.d-rel-card:hover .corner{color:var(--brand)}
+.d-rel-card.prev .corner{left:16px}
+.d-rel-card.next .corner{right:16px}
+
+/* 页尾 */
+.d-footer{
+  padding:80px 40px 44px;text-align:center;border-top:1px solid var(--line);
+  background:var(--bg-soft);
+}
+.d-footer-home{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:36px;
+  font:600 14px/1 var(--en);letter-spacing:.2em;color:var(--ink);
+  border:1px solid var(--line-strong);padding:16px 30px;transition:all .3s;
+}
+.d-footer-home:hover{border-color:var(--brand);color:var(--brand)}
+.d-footer-meta{font:11px/1.9 var(--en);letter-spacing:.12em;color:var(--ink-faint)}
+.d-footer-meta span{margin:0 12px}
+.d-footer-meta a{color:var(--brand)}
+
+/* 进场动画 */
+.d-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.d-reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1000px){
+  .d-sec-body{grid-template-columns:1fr;gap:40px}
+  .d-facts{grid-template-columns:repeat(2,1fr)}
+  .d-split{grid-template-columns:1fr}
+  .d-split .d-split-img{min-height:300px}
+  .dn-chips{display:none}
+}
+@media (max-width:560px){
+  .dn-inner{padding:0 18px}
+  .dn-back b{display:none}
+  .d-hero{padding:100px 18px 70px}
+  .d-hero-title-wrap{height:110px}
+  .d-hero-title-fallback{font-size:56px}
+  .d-hero-en{letter-spacing:.24em;text-indent:.24em}
+  .d-content{padding:0 20px}
+  .d-section{padding:76px 0}
+  .d-quote{padding:80px 22px}
+  .d-split .d-split-tx{padding:36px 26px}
+  .d-related{grid-template-columns:1fr;padding:60px 20px}
+  .d-facts{grid-template-columns:repeat(2,1fr)}
+  .d-fact{padding:26px 14px}
+  .d-footer{padding:60px 20px 36px}
+}

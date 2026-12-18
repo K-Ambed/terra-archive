@@ -1,0 +1,78 @@
+/* ============================================================
+   干员详情页 · 专属补充样式  |  OPERATOR PROFILE PAGES
+   复用 detail.css 的详情页骨架，补充档案索引与同人影像区
+   ============================================================ */
+
+/* 干员索引条 */
+.op-index-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);
+}
+.op-index-bar a{
+  background:var(--bg-soft);padding:20px 14px;text-align:center;
+  transition:background .3s,color .3s;position:relative;
+}
+.op-index-bar a:hover{background:var(--bg-card)}
+.op-index-bar a.active{background:var(--bg-card)}
+.op-index-bar a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);
+}
+.op-index-bar .oin{font:10px/1 var(--en);letter-spacing:.2em;color:var(--brand);display:block;margin-bottom:9px}
+.op-index-bar .onc{font-size:16px;font-weight:600;letter-spacing:.1em;display:block}
+.op-index-bar .one{font:10px/1 var(--en);letter-spacing:.18em;color:var(--ink-faint);display:block;margin-top:7px}
+
+/* 档案摘要卡（左侧竖排信息） */
+.op-summary{
+  border:1px solid var(--line);background:var(--bg-card);
+}
+.op-summary .os-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:17px 22px;border-bottom:1px solid var(--line);
+}
+.op-summary .os-row:last-child{border-bottom:0}
+.op-summary .os-k{font:10px/1.4 var(--en);letter-spacing:.18em;color:var(--ink-faint);flex-shrink:0}
+.op-summary .os-v{font-size:14px;font-weight:600;letter-spacing:.06em;text-align:right}
+
+/* 同人影像画廊 */
+.op-gal-wrap{max-width:var(--max);margin:0 auto;padding:0 40px 30px}
+.op-gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.op-gal-grid.is-single{grid-template-columns:minmax(0,560px);justify-content:center}
+.op-figure{
+  position:relative;border:1px solid var(--line);overflow:hidden;
+  background:var(--bg-soft);margin:0;
+}
+.op-figure img{
+  width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;
+  filter:grayscale(.3) contrast(1.04);
+  transition:filter .5s,transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.op-figure:hover img{filter:grayscale(0);transform:scale(1.05)}
+.op-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;
+  background:linear-gradient(180deg,transparent,rgba(11,12,15,.92));
+  font:10px/1 var(--en);letter-spacing:.2em;color:var(--ink-dim);
+  display:flex;justify-content:space-between;gap:10px;
+}
+.op-figure figcaption b{color:var(--brand);font-weight:600}
+
+/* 首页卡片：可点击 + 查看档案提示 */
+a.op-card{color:inherit;text-decoration:none}
+.op-more{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:auto;padding-top:14px;
+  font:10px/1 var(--en);letter-spacing:.2em;color:var(--brand);
+}
+.op-more .oarr{font-size:15px;transition:transform .3s}
+a.op-card:hover .op-more .oarr{transform:translateX(5px)}
+
+/* 响应式 */
+@media (max-width:1000px){
+  .op-gal-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .op-index-bar{grid-template-columns:repeat(2,1fr)}
+  .op-gal-wrap{padding:0 20px 20px}
+  .op-gal-grid{grid-template-columns:1fr;gap:12px}
+  .op-gal-grid.is-single{grid-template-columns:1fr}
+  .op-summary .os-row{padding:15px 16px}
+}

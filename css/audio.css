@@ -1,0 +1,4 @@
+#bgm,.voices button{cursor:pointer;background:#0b1622ed;color:#b8eeff;border:1px solid #569aae;padding:10px 15px;font:14px sans-serif;letter-spacing:1px}
+#bgm{position:fixed;bottom:18px;left:16px;z-index:9999;border-radius:25px}
+.voices{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:30px 12px;background:#101a24;color:#aceaff}
+#bgm:hover,.voices button:hover{background:#18546a}
