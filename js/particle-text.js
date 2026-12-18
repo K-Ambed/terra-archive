@@ -58,8 +58,8 @@
   ParticleText.prototype.resize = function () {
     var rect = this.canvas.getBoundingClientRect();
     var dpr = Math.min(global.devicePixelRatio || 1, 2);
-    this.w = Math.max(1, rect.width);
-    this.h = Math.max(1, rect.height);
+    this.w = Math.max(1, Math.round(rect.width));
+    this.h = Math.max(1, Math.round(rect.height));
     this.canvas.width = Math.round(this.w * dpr);
     this.canvas.height = Math.round(this.h * dpr);
     this.options.dpr = dpr;
@@ -215,3 +215,4 @@
 
   global.ParticleText = ParticleText;
 })(window);
+

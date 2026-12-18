@@ -2,13 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>明日方舟 · 泰拉档案 | ARKNIGHTS · Terra Archive</title>
-<link rel="stylesheet" href="css/audio.css">
-<style>body{margin:0;background:#090f16}iframe{display:block;border:none;width:100%;height:100dvh}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰拉档案 · 明日方舟</title>
+<link rel="stylesheet" href="css/terra.css">
 </head>
-<body data-player>
-<script src="js/audio.js"></script>
-<iframe name="terraArchive" title="泰拉档案" allow="autoplay"></iframe>
-<script>document.querySelector('iframe').src='home.html'+location.hash</script>
+<body>
+<header><a href="#home" class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 0 48 42H0ZM24 8 6 39H42ZM16 36l4-13h-2v-4h3v2h2v-2h2v2h2v-2h3v4h-2l4 13Z"/></svg>泰拉档案</a><a id="back" href="#home">← 主界面</a><time></time><button id="sound"></button></header>
+<main></main>
+<dialog><button class="close" aria-label="关闭">×</button><img alt="插画大图"><div><button aria-label="上一张">←</button><span></span><button aria-label="下一张">→</button></div></dialog>
+<script src="js/sound.js"></script>
+<script src="js/particle-text.js"></script>
+<script src="js/records.js"></script>
+<script src="js/museum.js"></script>
+<script src="js/terra.js"></script>
 </body></html>
