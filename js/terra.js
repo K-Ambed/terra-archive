@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), main=$('main')
 const ops=[
  ['exusiai','能天使','企鹅物流','狙击','gal-4',[3,1,2],'问候 交谈1 交谈2 闲置 作战中4','#ff7258'],
- ['chen','陈','龙门近卫局','近卫','hero-bg',[4],'交谈1 作战中1','#78bcff'],
+ ['chen','陈','龙门近卫局','近卫','chen',[4],'交谈1 作战中1','#78bcff'],
  ['mostima','莫斯提马','自由信使','术师','world-arts',[5,6,8],'交谈2 完成高难行动 周年庆典','#b1a3ff'],
  ['indigo','深靛','罗德岛','术师','op-7',[7],'部署2 进驻设施','#66ddd3']
 ]
@@ -107,4 +107,3 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  intro.onclick=finish
  setTimeout(finish,3050)
 }
-
