@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), main=$('main')
 const ops=[
  ['exusiai','能天使','企鹅物流','狙击','gal-4',[3,1,2],'问候 交谈1 交谈2 闲置 作战中4','#ff7258'],
  ['chen','陈','龙门近卫局','近卫','chen',[4],'交谈1 作战中1','#78bcff'],
- ['mostima','莫斯提马','自由信使','术师','world-arts',[5,6,8],'交谈2 完成高难行动 周年庆典','#b1a3ff'],
+ ['mostima','莫斯提马','自由信使','术师','world-arts',[6,5,8],'交谈2 完成高难行动 周年庆典','#b1a3ff'],
  ['indigo','深靛','罗德岛','术师','op-7',[7],'部署2 进驻设施','#66ddd3']
 ]
 const world={originium:'源石',rhodes:'罗德岛',reunion:'整合运动',infected:'感染者',nomadic:'移动城邦',arts:'源石技艺'}
@@ -16,7 +16,7 @@ const paths=[
 const icon=n=>`<svg aria-hidden="true" viewBox="0 0 48 48"><path d="${paths[n]}" stroke="currentColor" fill="none" stroke-width="2.5"/></svg>`
 const num=n=>String(n).padStart(2,'0')
 const url=k=>'assets/'+k+'.jpg'
-let chosen=0,art=0,light=[],slide=0
+let chosen=readLocal('assistant',0),art=0,light=[],slide=0
 const dialog=$('dialog')
 function view(list,i){
  light=list;slide=(i+list.length)%list.length
@@ -40,13 +40,14 @@ function lobby(){
  main.innerHTML=`<div class="cover c${chosen}"><img src="${url(pic)}" alt="${name}"></div>
  <div class="mast"><small>RHODES ISLAND</small><h1>明日方舟</h1><div>ARKNIGHTS</div></div>
  <button class="speak" aria-label="点击${name}播放语音"></button>
- <nav class="commands">${[['cc','危机合约','14 期作战记录'],[key,'干员档案','04 名干员'],['world','泰拉万象',''],['gallery','影像回廊','']].map(([hash,title,sub],i)=>`<a href="#${hash}">${icon(i)}<div>${title}<small>${sub}</small></div><b>↗</b></a>`).join('')}</nav>
+ <nav class="commands">${[['cc','危机合约','14 期作战记录'],[key,'干员档案','04 名干员'],['atlas','泰拉万象',''],['gallery','影像回廊','']].map(([hash,title,sub],i)=>`<a href="#${hash}">${icon(i)}<div>${title}<small>${sub}</small></div><b>↗</b></a>`).join('')}</nav>
  <div class="selector"><small>助理　${num(chosen+1)} / 04</small><div><button aria-label="上一位">‹</button><strong>${name}</strong><button aria-label="下一位">›</button></div><button id="listen">▷　${faction}　/　${role}</button></div>
  <footer><span>罗德岛　／　个人档案馆</span><a href="#about">关于本站　＋</a></footer>`
  const switchTo=step=>{stopVoice();chosen=(chosen+step+4)%4;lobby()}
  $('.selector div button').onclick=()=>switchTo(-1)
  $('.selector div button:last-child').onclick=()=>switchTo(1)
  $('.speak').onclick=$('#listen').onclick=()=>{const lines=clips.split(' ');speak(name,lines[Math.floor(Math.random()*lines.length)])}
+ lobbyExtras()
  const img=$('.cover img')
  main.onpointermove=e=>{
  if(e.pointerType==='mouse'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)img.style.transform='translate('+ (0.5-e.clientX/innerWidth)*13+'px,'+(0.5-e.clientY/innerHeight)*10+'px)'
@@ -62,6 +63,8 @@ function dossier(key,isOp){
  <article><small>${key.toUpperCase()}</small><h1>${list[key]}</h1>
  ${isOp?`<div class="voices">${op[6].split(' ').map(s=>`<button>${s}</button>`).join('')}</div>`:''}
  ${records[key]}<a href="https://prts.wiki/w/${list[key]}" target="_blank" rel="noopener">资料参考 · PRTS ↗</a></article>`
+ if(isOp)research(chosen)
+ else $('aside').insertAdjacentHTML('afterbegin','<a href="#atlas">← 地理索引</a>')
  art=0
  const zoom=()=>view(pics,art)
  $('#zoom').onclick=zoom
@@ -72,25 +75,39 @@ function dossier(key,isOp){
 function render(){
  const key=location.hash.slice(1)||'home'
  const id=ops.findIndex(o=>o[0]===key)
- const cc=key==='cc'
+ if(window.endMark){window.endMark.destroy();window.endMark=null}
+ clearInterval(tacticalTimer)
+ const cc=key==='cc'||key==='stats'||/^cc-([0-9]|1[0-3])$/.test(key)
  dialog.close()
- stopVoice();selectMusic(cc)
+ stopVoice();if(key!=='radio')selectMusic(cc)
  main.onpointermove=null
  main.className='inside'
  main.style.removeProperty('--ink')
  $('#back').hidden=false
- if(cc)museum()
- else if(id>=0||key==='operators'||key==='world'||Object.hasOwn(world,key)){
+ if(key==='journal')journal()
+ else if(key==='radio')radio()
+ else if(key==='atlas'||key==='world')atlas()
+ else if(key==='stats')stats()
+ else if(cc)museum()
+ else if(id>=0||key==='operators'||Object.hasOwn(world,key)){
  if(id>=0)chosen=id
  main.className='dossier'
- dossier(key==='world'?'originium':key==='operators'?ops[chosen][0]:key,id>=0||key==='operators')
+ dossier(key==='operators'?ops[chosen][0]:key,id>=0||key==='operators')
  }else if(key==='gallery'){
  main.innerHTML='<h1>影像回廊</h1><div class="gallery">'+gallery.map((p,i)=>`<button><img src="${url(p)}" loading="lazy" alt="插画 ${i+1}"><small>${num(i+1)}</small></button>`).join('')+'</div>'
  document.querySelectorAll('.gallery button').forEach((b,i)=>b.onclick=()=>view(gallery,i))
  }else if(key==='about'){
  main.innerHTML=`<article class="about"><small>WEB DESIGN　/　2026</small><h1>关于本站</h1><p>我选了能天使、陈、莫斯提马和深靛作为首页助理。点一下人物就能听到她的语音，也可以在干员档案里逐条试听。</p><p>危机合约从初代收录到起源行动。选一枚徽章，就能对照地图查看当时的通关纪录。</p><p>非商业网页设计课程作品。游戏、美术与语音版权归原权利人所有，同人插画归各自画师所有。</p><a href="https://prts.wiki/">PRTS ↗</a>　<a href="https://ak.hypergryph.com/">明日方舟官网 ↗</a></article>`
- }else{main.className='lobby';$('#back').hidden=true;lobby()}
+ terminal()
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const canvas=document.createElement('canvas');canvas.className='endMark';canvas.setAttribute('aria-label','RHODES ISLAND');main.append(canvas)
+ const pt=window.endMark=new ParticleText(canvas,{fontSize:Math.min(80,innerWidth/10),gap:2,particleSize:1.05,mouseRadius:60,origin:'bottom'})
+ pt.setText('RHODES ISLAND');pt.start()
+ }
+ }else{chosen=readLocal('assistant',chosen);main.className='lobby';$('#back').hidden=true;lobby()}
  document.title=($('main h1')?.textContent||'明日方舟')+' · 泰拉档案'
+ if(window.GlowCursorSettings)GlowCursorSettings.enabled=!!document.querySelector('.lobby,.gallery,.atlas')
+ resetIdle()
  scrollTo(0,0)
 }
 window.addEventListener('hashchange',render)

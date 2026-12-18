@@ -2,9 +2,9 @@
  * Glow Cursor · React Bits 风格流体光迹（原生 JS 移植）
  * ---------------------------------------------------------------
  * 主体：WebGL2 流体模拟——光从光标涌出、随流场飘散、热量衰减而"冷却"
- *       变色消散，点击时六向喷射；idle 后自动清空停止以省资源。
+ *       变色消散，idle 后自动清空停止以省资源。
  *       （移植自 reactbits.dev/c/animations/glow-cursor）
- * 辅助：DOM 即时亮点 + 发光晕 + hover/press 反馈（系统光标隐藏后需要精确指针）
+ * 使用原生指针，仅在大图浏览区保留微弱的光迹。
  * 配色：源石橙（新鲜 #ff8c42 → 冷却 #8b2409）
  * 仅在精确指针(桌面)设备启用；触摸设备自动禁用。
  */
@@ -13,83 +13,25 @@
 
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   var noHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if (!finePointer || noHover) return;
+  if (!finePointer || noHover || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* ============ 可调配置（暴露到 window 便于运行时调整） ============ */
   var settings = window.GlowCursorSettings = window.GlowCursorSettings || {
     color: '#ff8c42',          // 新鲜光的颜色（源石亮橙）
     secondaryColor: '#8b2409', // 冷却后的颜色（暗红）
-    intensity: 1.3,
-    trailWidth: 3,
-    linger: 1.4,
+    intensity: 0.48,
+    trailWidth: 1.6,
+    linger: 0.55,
     glow: 1.2,
     hotspot: 0.8,
     followSpeed: 0.6,
     grain: 0,
-    clickBurst: true,
-    quality: 'high',
+    clickBurst: false,
+    quality: 'low',
     theme: 'dark',
-    maxDevicePixelRatio: 2,
-    enabled: true
+    maxDevicePixelRatio: 1,
+    enabled: !!document.querySelector('.lobby,.gallery,.atlas')
   };
-
-  /* ==================== DOM 即时指针 ==================== */
-  var layer = document.createElement('div');
-  layer.className = 'gc-layer';
-  layer.setAttribute('aria-hidden', 'true');
-
-  var glow = document.createElement('div');
-  glow.className = 'gc-pos gc-glow';
-  glow.innerHTML = '<span class="gc-inner"></span>';
-  layer.appendChild(glow);
-
-  var dot = document.createElement('div');
-  dot.className = 'gc-pos gc-dot';
-  dot.innerHTML = '<span class="gc-inner"></span>';
-  layer.appendChild(dot);
-
-  document.body.appendChild(layer);
-
-  var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-  var dotX = mouseX, dotY = mouseY;
-  var glowX = mouseX, glowY = mouseY;
-  var initialized = false, domRaf = null;
-
-  function onMove(e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (!initialized) {
-      initialized = true;
-      dotX = glowX = mouseX; dotY = glowY = mouseY;
-      document.body.classList.add('gc-on');
-      document.body.classList.remove('gc-off');
-    }
-  }
-  function domTick() {
-    dotX += (mouseX - dotX) * 0.5;
-    dotY += (mouseY - dotY) * 0.5;
-    dot.style.transform = 'translate3d(' + dotX + 'px,' + dotY + 'px,0)';
-    glowX += (mouseX - glowX) * 0.28;
-    glowY += (mouseY - glowY) * 0.28;
-    glow.style.transform = 'translate3d(' + glowX + 'px,' + glowY + 'px,0)';
-    domRaf = window.requestAnimationFrame(domTick);
-  }
-  var interactive = 'a,button,canvas,[role="button"],.op-card,.world-card,.dn-chip,.drift-card,.op-figure,.d-rel-card,.d-fact,.scroll-cue,.menu-toggle';
-  function isInteractive(el) { return el && el.closest && el.closest(interactive); }
-  document.addEventListener('mouseover', function (e) {
-    if (isInteractive(e.target)) document.body.classList.add('gc-hover');
-  });
-  document.addEventListener('mouseout', function (e) {
-    if (isInteractive(e.target) && !isInteractive(e.relatedTarget)) document.body.classList.remove('gc-hover');
-  });
-  document.addEventListener('mousedown', function () { document.body.classList.add('gc-press'); });
-  document.addEventListener('mouseup', function () { document.body.classList.remove('gc-press'); });
-  document.addEventListener('mouseleave', function () { document.body.classList.add('gc-off'); });
-  document.addEventListener('mouseenter', function () {
-    document.body.classList.remove('gc-off');
-    if (initialized) document.body.classList.add('gc-on');
-  });
-  window.addEventListener('mousemove', onMove, { passive: true });
 
   /* ==================== WebGL2 流体光迹引擎 ==================== */
   var VERTEX = `#version 300 es
@@ -379,7 +321,7 @@ void main() {
     wrap.setAttribute('aria-hidden', 'true');
     var canvas = document.createElement('canvas');
     wrap.appendChild(canvas);
-    document.body.insertBefore(wrap, layer);
+    document.body.append(wrap);
 
     var gl = canvas.getContext('webgl2', {
       alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false
@@ -781,6 +723,7 @@ void main() {
     };
 
     var onPointerMove = function (event) {
+      if (!settings.enabled) return;
       var rect = wrap.getBoundingClientRect();
       var x = event.clientX - rect.left, y = event.clientY - rect.top;
       var inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
@@ -835,9 +778,4 @@ void main() {
     }, { once: true });
   })();
 
-  domRaf = window.requestAnimationFrame(domTick);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { cancelAnimationFrame(domRaf); domRaf = null; }
-    else if (!domRaf) domRaf = window.requestAnimationFrame(domTick);
-  });
 })();

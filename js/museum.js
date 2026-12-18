@@ -18,13 +18,14 @@ const videos='1hi4y1x7rk 1W54y187jc 1eZ4y1H7L4 1sK411n7Ek 1py4y1z7bT 1Ki4y1F7Md 
 const jp={0:'新约 26 · 巅峰计划',1:'旧约 24',5:'新约 32 · 巅峰计划 / 8 人',9:'新约 33 · 黑蓑影卫攻略组 / 9 人'}
 function museum(){
  main.className='museum'
- main.innerHTML=`<div class="heading"><h1>危机合约</h1><select aria-label="记录范围"><option>各服最高</option><option>简中服</option><option>日服已收录</option></select></div><div id="wall"></div><section id="report"></section>
+ main.innerHTML=`<div class="heading"><h1>危机合约</h1><a href="#stats">历届统计 ↗</a><select aria-label="记录范围"><option>各服最高</option><option>简中服</option><option>日服已收录</option></select></div><div id="wall"></div><section id="report"></section><section id="extra"></section>
  <p>选择赛季徽章查看战绩。旧约为首周，新约为追加合约开放后。数字为实绩 / 理论上限。首杀按各服最高纪录列出，用时从对应服务器新约开放起算。日服仅列有明确来源的记录。</p>
  <a target="_blank" href="https://moegirl.uk/明日方舟/危机合约/统计">各服统计 ↗</a>　<a target="_blank" href="https://wiki.biligame.com/arknights/起源行动#历代合约总结">战绩与录像索引 ↗</a>　<a href="https://wiki.biligame.com/arknights/白鲸慢报06---危机合约08寻昼行动总结" target="_blank">寻昼战报 ↗</a>`
  const wall=$('#wall'),filter=$('select')
- let selected=13
+ let selected=Number(location.hash.split('-')[1]??13)
  function show(i){
  selected=i
+ seasonTools(i)
  const [name,map,a,b,c,d,team,time,note]=seasons[i]
  const mode=filter.selectedIndex,cn=mode===1,japan=mode===2
  const old=cn&&i===1?23:a,now=cn?({0:25,1:27,10:38}[i]??c):c
@@ -42,7 +43,7 @@ function museum(){
  seasons.forEach(([name],i)=>{
  const btn=document.createElement('button')
  btn.innerHTML=`<small>${i?'#'+(i-1):'β'}</small><svg viewBox="0 0 48 48"><path d="${emblems[i]}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>${name}`
- btn.onclick=()=>show(i)
+ btn.onclick=()=>{show(i);try{history.replaceState(null,'','#cc-'+i)}catch{}}
  wall.append(btn)
  })
  filter.onchange=()=>{
